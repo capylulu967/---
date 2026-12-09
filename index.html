@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>今天也没飞升·日常修炼</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f3edff;
+            color: #333;
+            font-size: 14px;
+            padding-bottom: 30px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 10px;
+        }
+
+        /* 顶部标题 */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            font-size: 16px;
+            color: #5c3a91;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .header .close-btn {
+            font-size: 20px;
+            cursor: pointer;
+            color: #b8b8b8;
+        }
+
+        /* 横幅 */
+        .banner {
+            background: linear-gradient(90deg, #9370db, #8a2be2);
+            color: white;
+            padding: 12px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 14px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 10px rgba(138, 43, 226, 0.2);
+        }
+
+        .banner span {
+            font-weight: bold;
+            margin: 0 5px;
+        }
+
+        /* 卡片样式 */
+        .card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .card-title {
+            font-size: 15px;
+            font-weight: bold;
+            color: #5c3a91;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #666;
+            font-size: 13px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #dcdcdc;
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+            transition: border-color 0.2s;
+        }
+
+        .form-control:focus {
+            border-color: #9370db;
+        }
+
+        .race-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+
+        .race-btn {
+            flex: 1;
+            padding: 10px 0;
+            background: #f8f5ff;
+            border: 1px solid #dcdcdc;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            font-size: 14px;
+            color: #555;
+            transition: all 0.2s;
+            min-width: 70px;
+        }
+
+        .race-btn.active {
+            background: #e6e0ff;
+            border-color: #9370db;
+            color: #5c3a91;
+            font-weight: bold;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: #9370db;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: background 0.2s;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background: #7a5cb8;
+        }
+
+        .btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .btn-secondary {
+            background: #c9b0ff;
+            color: #4a2a78;
+        }
+
+        .btn-secondary:hover {
+            background: #b498ff;
+        }
+
+        .action-btn-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .action-btn-group .btn {
+            flex: 1;
+        }
+
+        /* 记录表格 */
+        .record-table-container {
+            max-height: 300px;
+            overflow-y: auto;
+            border-radius: 8px;
+            border: 1px solid #eee;
+        }
+
+        .record-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 11px;
+            text-align: center;
+        }
+
+        .record-table th {
+            background: #f8f5ff;
+            color: #5c3a91;
+            padding: 8px 4px;
+            position: sticky;
+            top: 0;
+            z-index: 1;
+        }
+
+        .record-table td {
+            padding: 8px 4px;
+            border-bottom: 1px solid #eee;
+            color: #555;
+            word-break: break-all;
+        }
+
+        .record-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* 弹窗遮罩 */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.4);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: #fff;
+            width: 100%;
+            max-width: 400px;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            font-size: 16px;
+            font-weight: bold;
+            color: #5c3a91;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .item-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .item-row label {
+            flex: 1;
+            font-size: 14px;
+        }
+
+        .item-row input {
+            width: 80px;
+            padding: 6px;
+            border: 1px solid #dcdcdc;
+            border-radius: 6px;
+            text-align: center;
+        }
+
+        .realm-select-btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 10px;
+            background: #f8f5ff;
+            border: 1px solid #dcdcdc;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            font-size: 14px;
+            color: #333;
+            transition: all 0.2s;
+        }
+
+        .realm-select-btn:hover {
+            background: #e6e0ff;
+            border-color: #9370db;
+        }
+
+        .realm-select-btn span {
+            font-size: 12px;
+            color: #888;
+            display: block;
+            margin-top: 4px;
+        }
+
+        /* 提示框 */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            z-index: 2000;
+            display: none;
+            text-align: center;
+            max-width: 90%;
+        }
+
+        .confirm-btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <span>今天也没飞升·日常修炼</span>
+        <span class="close-btn" onclick="alert('由于规则限制，存档无法清空。')">×</span>
+    </div>
+
+    <!-- 横幅信息 -->
+    <div class="banner" id="banner" style="display: none;">
+        道号：<span id="b-name"></span> | 境界：<span id="b-realm"></span> | 修为：<span id="b-cult"></span> | 灵石：<span id="b-stone">0</span>
+    </div>
+
+    <!-- 注册信息 -->
+    <div class="card" id="setup-card">
+        <div class="card-title">🪷 入道登记</div>
+        <div class="form-group">
+            <label>道号（姓名）</label>
+            <input type="text" id="input-name" class="form-control" placeholder="请输入你的道号">
+        </div>
+        <div class="form-group">
+            <label>修为值</label>
+            <input type="number" id="input-cult" class="form-control" placeholder="请输入修为值（≥ 0 的整数）" min="0">
+        </div>
+        <div class="form-group">
+            <label>种族</label>
+            <div class="race-group" id="race-group">
+                <div class="race-btn" data-race="人族">人族</div>
+                <div class="race-btn" data-race="妖族">妖族</div>
+                <div class="race-btn" data-race="鬼族">鬼族</div>
+                <div class="race-btn" data-race="魔族">魔族</div>
+            </div>
+        </div>
+        <button class="btn" onclick="register()">踏入仙途</button>
+    </div>
+
+    <!-- 日常与试炼 -->
+    <div class="card" id="action-card" style="display: none;">
+        <div class="card-title">⚔️ 修炼抉择</div>
+        <div class="action-btn-group" id="action-buttons">
+            <button class="btn btn-secondary" id="btn-daily" onclick="doDaily()">日常修炼</button>
+            <button class="btn" id="btn-trial" onclick="openStorageBag()">秘境试炼</button>
+        </div>
+        <div id="action-status" style="margin-top: 10px; font-size: 12px; color: #888; text-align: center;"></div>
+    </div>
+
+    <!-- 记录 -->
+    <div class="card">
+        <div class="card-title">📜 修行记录</div>
+        <div class="record-table-container">
+            <table class="record-table">
+                <thead>
+                    <tr>
+                        <th>道号</th>
+                        <th>界域·秘境</th>
+                        <th>结果</th>
+                        <th>修为</th>
+                        <th>灵石</th>
+                        <th>次数</th>
+                        <th>时间</th>
+                    </tr>
+                </thead>
+                <tbody id="record-body">
+                    <tr><td colspan="7" style="padding: 15px; color: #999;">暂无记录</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- 储物袋弹窗 -->
+<div class="modal-overlay" id="modal-storage">
+    <div class="modal-content">
+        <div class="modal-header">储物袋</div>
+        <div class="item-row">
+            <label>聚气丹（额外次数）</label>
+            <input type="number" id="item-juqi" min="0" value="0">
+        </div>
+        <div class="item-row">
+            <label>双倍卡（收益翻倍）</label>
+            <input type="number" id="item-shuangbei" min="0" value="0">
+        </div>
+        <div class="item-row">
+            <label>回灵散（免疫负面）</label>
+            <input type="number" id="item-huiling" min="0" value="0">
+        </div>
+        <div class="item-row">
+            <label>护道符（免疫扣修）</label>
+            <input type="number" id="item-hufu" min="0" value="0">
+        </div>
+        <button class="btn" onclick="submitStorageBag()" style="margin-top: 15px;">确定</button>
+    </div>
+</div>
+
+<!-- 界域选择弹窗 -->
+<div class="modal-overlay" id="modal-realm">
+    <div class="modal-content">
+        <div class="modal-header">选择界域</div>
+        <div class="realm-select-btn" onclick="selectRealm('人界')">
+            人界
+            <span>对应种族：人族</span>
+        </div>
+        <div class="realm-select-btn" onclick="selectRealm('妖界')">
+            妖雾渡口（妖界入口）
+            <span>对应种族：妖族</span>
+        </div>
+        <div class="realm-select-btn" onclick="selectRealm('鬼界')">
+            奈何渡口（鬼界入口）
+            <span>对应种族：鬼族</span>
+        </div>
+        <div class="realm-select-btn" onclick="selectRealm('魔界')">
+            黑沼泽（魔界入口）
+            <span>对应种族：魔族</span>
+        </div>
+        <div style="font-size: 11px; color: #888; margin-top: 10px; text-align: left; line-height: 1.4;">
+            提示：自由进入本种族地界秘境。进入其他种族地界需要耗费4修为值且有失败风险（风险随修为提升而下降）。前往不同种族地界秘境可能存在负面效应。
+        </div>
+        <button class="btn btn-secondary" onclick="closeModal('modal-realm')" style="margin-top: 15px;">取消</button>
+    </div>
+</div>
+
+<!-- 秘境选择弹窗 -->
+<div class="modal-overlay" id="modal-secret">
+    <div class="modal-content">
+        <div class="modal-header" id="secret-title">选择秘境</div>
+        <div id="secret-list" style="display: flex; flex-direction: column; gap: 10px;">
+            <!-- 动态生成 -->
+        </div>
+        <button class="btn btn-secondary" onclick="closeModal('modal-secret')" style="margin-top: 15px;">返回</button>
+    </div>
+</div>
+
+<!-- 结果弹窗 -->
+<div class="modal-overlay" id="modal-result">
+    <div class="modal-content">
+        <div class="modal-header">修炼结果</div>
+        <div id="result-text" style="font-size: 14px; line-height: 1.6; margin-bottom: 15px; text-align: center; white-space: pre-wrap;"></div>
+        <button class="btn" onclick="closeResult()">确定</button>
+    </div>
+</div>
+
+<!-- 自定义确认弹窗 -->
+<div class="modal-overlay" id="modal-confirm">
+    <div class="modal-content">
+        <div class="modal-header">提示</div>
+        <div id="confirm-text" style="font-size: 14px; line-height: 1.6; text-align: center; margin-bottom: 15px;"></div>
+        <div class="confirm-btn-group">
+            <button class="btn btn-secondary" onclick="confirmAction(false)">取消</button>
+            <button class="btn" onclick="confirmAction(true)">确定</button>
+        </div>
+    </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+    // 全局状态
+    let state = {
+        name: '',
+        cultivation: 0,
+        race: '',
+        stone: 0,
+        dailyMode: '', // 'daily' or 'trial'
+        lastModeDate: '',
+        trialCount: 0,
+        maxTrialLimit: 5,
+        items: { juqi: 0, shuangbei: 0, huiling: 0, hufu: 0 },
+        realmCounts: { '人界': 0, '妖界': 0, '鬼界': 0, '魔界': 0 },
+        records: []
+    };
+
+    // 自定义确认弹窗逻辑
+    let confirmResolve = null;
+    function customConfirm(message) {
+        return new Promise((resolve) => {
+            document.getElementById('confirm-text').innerText = message;
+            document.getElementById('modal-confirm').style.display = 'flex';
+            confirmResolve = resolve;
+        });
+    }
+    function confirmAction(choice) {
+        document.getElementById('modal-confirm').style.display = 'none';
+        if (confirmResolve) confirmResolve(choice);
+    }
+
+    function getTodayStr() {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    }
+
+    function getNowTimeStr() {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}:${String(d.getSeconds()).padStart(2,'0')}`;
+    }
+
+    function getRealm(cult) {
+        if (cult < 25) return '炼气初期';
+        if (cult < 50) return '炼气中期';
+        if (cult < 75) return '炼气后期';
+        if (cult < 100) return '炼气巅峰';
+        if (cult < 170) return '筑基初期';
+        if (cult < 240) return '筑基中期';
+        if (cult < 310) return '筑基后期';
+        if (cult < 400) return '筑基巅峰';
+        if (cult < 500) return '金丹初期';
+        if (cult < 600) return '金丹中期';
+        if (cult < 700) return '金丹后期';
+        if (cult < 800) return '金丹巅峰';
+        if (cult < 1000) return '元婴初期';
+        if (cult < 1300) return '元婴中期';
+        if (cult < 1600) return '元婴后期';
+        return '元婴巅峰';
+    }
+
+    function saveState() {
+        localStorage.setItem('xiuxian_state', JSON.stringify(state));
+    }
+
+    function loadState() {
+        const saved = localStorage.getItem('xiuxian_state');
+        if (saved) {
+            try {
+                const parsed = JSON.parse(saved);
+                state = { ...state, ...parsed };
+                if (state.lastModeDate !== getTodayStr()) {
+                    state.dailyMode = '';
+                    state.trialCount = 0;
+                    state.maxTrialLimit = 5;
+                    state.lastModeDate = '';
+                    state.realmCounts = { '人界': 0, '妖界': 0, '鬼界': 0, '魔界': 0 };
+                }
+                updateUI();
+            } catch (e) {
+                console.error("存档解析失败", e);
+            }
+        }
+    }
+
+    function updateUI() {
+        if (state.name) {
+            document.getElementById('banner').style.display = 'block';
+            document.getElementById('b-name').innerText = state.name;
+            document.getElementById('b-realm').innerText = getRealm(state.cultivation);
+            document.getElementById('b-cult').innerText = state.cultivation;
+            document.getElementById('b-stone').innerText = state.stone;
+            document.getElementById('setup-card').style.display = 'none';
+            document.getElementById('action-card').style.display = 'block';
+            updateActionButtons();
+        } else {
+            document.getElementById('banner').style.display = 'none';
+            document.getElementById('setup-card').style.display = 'block';
+            document.getElementById('action-card').style.display = 'none';
+        }
+        renderRecords();
+    }
+
+    function updateActionButtons() {
+        const btnDaily = document.getElementById('btn-daily');
+        const btnTrial = document.getElementById('btn-trial');
+        const statusText = document.getElementById('action-status');
+
+        if (state.dailyMode === 'daily') {
+            btnDaily.disabled = true;
+            btnTrial.disabled = true;
+            statusText.innerText = '今日已进行日常修炼，请明日再来。';
+        } else if (state.dailyMode === 'trial') {
+            btnDaily.disabled = true;
+            btnTrial.disabled = false;
+            let limit = state.maxTrialLimit;
+            statusText.innerText = `今日已进入秘境试炼，剩余次数：${Math.max(0, limit - state.trialCount)} / ${limit} 次`;
+        } else {
+            btnDaily.disabled = false;
+            btnTrial.disabled = false;
+            statusText.innerText = '请选择今日的修炼方式（二选一，不可回退）。';
+        }
+    }
+
+    function renderRecords() {
+        const tbody = document.getElementById('record-body');
+        if (state.records.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="7" style="padding: 15px; color: #999;">暂无记录</td></tr>';
+            return;
+        }
+        tbody.innerHTML = '';
+        for (let i = state.records.length - 1; i >= 0; i--) {
+            const r = state.records[i];
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td>${r.name}</td>
+                <td>${r.realmName}</td>
+                <td style="color:${r.resultColor || '#555'}">${r.shortResult}</td>
+                <td style="color:${r.cultChange > 0 ? 'green' : r.cultChange < 0 ? 'red' : '#555'}">${r.cultChange > 0 ? '+' : ''}${r.cultChange}</td>
+                <td style="color:${r.stoneChange > 0 ? 'green' : '#555'}">${r.stoneChange > 0 ? '+' : ''}${r.stoneChange}</td>
+                <td>${r.count}</td>
+                <td>${r.time}</td>
+            `;
+            tbody.appendChild(tr);
+        }
+    }
+
+    function showToast(msg) {
+        const toast = document.getElementById('toast');
+        toast.innerText = msg;
+        toast.style.display = 'block';
+        setTimeout(() => { toast.style.display = 'none'; }, 3000);
+    }
+
+    function closeModal(modalId) {
+        document.getElementById(modalId).style.display = 'none';
+    }
+
+    function register() {
+        const name = document.getElementById('input-name').value.trim();
+        const cult = parseInt(document.getElementById('input-cult').value);
+        const race = document.querySelector('.race-btn.active')?.dataset.race;
+
+        if (!name) return showToast('请输入道号');
+        if (isNaN(cult) || cult < 0) return showToast('请输入正确的修为值');
+        if (!race) return showToast('请选择种族');
+
+        state.name = name;
+        state.cultivation = cult;
+        state.race = race;
+        state.stone = 0;
+        state.dailyMode = '';
+        state.lastModeDate = getTodayStr();
+        state.trialCount = 0;
+        state.maxTrialLimit = 5;
+        state.items = { juqi: 0, shuangbei: 0, huiling: 0, hufu: 0 };
+        state.realmCounts = { '人界': 0, '妖界': 0, '鬼界': 0, '魔界': 0 };
+        saveState();
+        updateUI();
+        showToast('入道成功！');
+    }
+
+    document.querySelectorAll('.race-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('.race-btn').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+        });
+    });
+
+    function doDaily() {
+        if (state.dailyMode) return;
+        state.dailyMode = 'daily';
+        state.lastModeDate = getTodayStr();
+        state.cultivation += 10;
+        state.stone += 2;
+        
+        addRecord('人界', '日常修炼', '修炼结束', '修炼结束', 10, 2, 0);
+        saveState();
+        updateUI();
+        showToast('日常修炼完成，修为+10，灵石+2');
+    }
+
+    function openStorageBag() {
+        if (state.dailyMode) return;
+        if (state.trialCount >= state.maxTrialLimit) {
+            return showToast('今日试炼次数已用尽');
+        }
+        document.getElementById('modal-storage').style.display = 'flex';
+    }
+
+    function submitStorageBag() {
+        const juqi = parseInt(document.getElementById('item-juqi').value) || 0;
+        const shuangbei = parseInt(document.getElementById('item-shuangbei').value) || 0;
+        const huiling = parseInt(document.getElementById('item-huiling').value) || 0;
+        const hufu = parseInt(document.getElementById('item-hufu').value) || 0;
+
+        state.items = { juqi, shuangbei, huiling, hufu };
+        saveState();
+        closeModal('modal-storage');
+        document.getElementById('modal-realm').style.display = 'flex';
+    }
+
+    function selectRealm(realmName) {
+        closeModal('modal-realm');
+        const raceMap = { '人界': '人族', '妖界': '妖族', '鬼界': '鬼族', '魔界': '魔族' };
+        const isCross = raceMap[realmName] !== state.race;
+        let crossCost = 0;
+
+        if (isCross) {
+            crossCost = 4;
+            if (state.cultivation < crossCost) {
+                return showToast('修为不足4点，无法跨界');
+            }
+            state.cultivation -= crossCost;
+
+            let cult = state.cultivation;
+            let failRate = 0;
+            if (cult < 300) failRate = 0.5;
+            else if (cult < 600) failRate = 0.4;
+            else if (cult < 800) failRate = 0.2;
+            else if (cult < 1000) failRate = 0.1;
+            else failRate = 0;
+
+            if (Math.random() < failRate) {
+                addRecord(realmName, '跨界', '失败', '跨界失败', -crossCost, 0, 0);
+                saveState();
+                updateUI();
+                showResultModal(`跨越界域失败！你被界域之力弹回，损失了 ${crossCost} 修为。`);
+                return;
+            }
+        }
+
+        state.realmCounts[realmName] = (state.realmCounts[realmName] || 0) + 1;
+        if (isCross) {
+            showToast(`跨界成功，消耗4修为`);
+        }
+        openSecretList(realmName);
+    }
+
+    function openSecretList(realmName) {
+        document.getElementById('secret-title').innerText = `${realmName} - 选择秘境`;
+        const listDiv = document.getElementById('secret-list');
+        listDiv.innerHTML = '';
+
+        let pools = [];
+        if (realmName === '人界') {
+            pools = [
+                { name: '剑骨冢', diff: '普通' },
+                { name: '镜湖之眼', diff: '普通' },
+                { name: '青罗谷', diff: '普通' },
+                { name: '苍梧森林', diff: '中危' },
+                { name: '风岓山秘境', diff: '普通' },
+                { name: '迦南岛', diff: '普通' },
+                { name: '沙海', diff: '中危' },
+                { name: '神魔战场', diff: '中危' }
+            ];
+            if (Math.random() < 0.15) pools.push({ name: '无坳山秘境', diff: '高危' });
+        } else if (realmName === '妖界') {
+            pools = [
+                { name: '月宫', diff: '普通' },
+                { name: '鸣沙窟', diff: '普通' },
+                { name: '极北冰原', diff: '中危' }
+            ];
+            if (Math.random() < 0.15) {
+                pools.push({ name: '古妖战场', diff: '高危' });
+                pools.push({ name: '碑林', diff: '高危' });
+            }
+        } else if (realmName === '鬼界') {
+            pools = [
+                { name: '鬼枯林', diff: '普通' },
+                { name: '忘川河', diff: '普通' },
+                { name: '枉死城', diff: '中危' }
+            ];
+        } else if (realmName === '魔界') {
+            pools = [
+                { name: '赤狱峡', diff: '普通' },
+                { name: '万幡林', diff: '普通' },
+                { name: '魔雾关', diff: '中危' }
+            ];
+            if (Math.random() < 0.10) {
+                pools.push({ name: '万花秘境', diff: '高危' });
+            }
+        }
+
+        pools.forEach(p => {
+            const btn = document.createElement('div');
+            btn.className = 'realm-select-btn';
+            btn.innerHTML = `${p.name} <span>难度：${p.diff}</span>`;
+            btn.onclick = () => executeTrial(realmName, p.name, p.diff);
+            listDiv.appendChild(btn);
+        });
+
+        document.getElementById('modal-secret').style.display = 'flex';
+    }
+
+    async function executeTrial(realmName, secretName, diff) {
+        closeModal('modal-secret');
+        if (state.trialCount >= state.maxTrialLimit) {
+            return showToast('今日试炼次数已用尽');
+        }
+
+        // 机制负面判定
+        let debuffTriggered = false;
+        let debuffMsg = '';
+        let debuffType = '';
+
+        if (state.race !== '鬼族' && realmName === '鬼界' && state.realmCounts['鬼界'] > 2) {
+            if (Math.random() < 0.2) { debuffTriggered = true; debuffType = '鬼气入体'; debuffMsg = '鬼气入体，修为-4'; }
+        } else if (state.race !== '妖族' && realmName === '妖界' && state.realmCounts['妖界'] > 2) {
+            if (Math.random() < 0.2) { debuffTriggered = true; debuffType = '妖气迷障'; debuffMsg = '妖气迷障，修为-4'; }
+        } else if (state.race !== '魔族' && realmName === '魔界' && state.realmCounts['魔界'] > 2) {
+            if (Math.random() < 0.2) { debuffTriggered = true; debuffType = '魔气入体'; debuffMsg = '魔气入体，修为-4'; }
+        } else if (state.race === '鬼族' && realmName !== '鬼界' && state.realmCounts[realmName] > 2) {
+            if (Math.random() < 0.2) { debuffTriggered = true; debuffType = '鬼族衰微'; debuffMsg = '鬼族衰微，修为-4'; }
+        }
+
+        if (debuffTriggered) {
+            if (state.items.huiling > 0) {
+                const useHuiling = await customConfirm(`${debuffMsg}，是否使用【回灵散】免疫此次负面效果？（剩余${state.items.huiling}个）`);
+                if (useHuiling) {
+                    state.items.huiling--;
+                    saveState();
+                    showToast('使用回灵散成功，免疫负面效果');
+                    debuffTriggered = false;
+                } else {
+                    state.cultivation = Math.max(0, state.cultivation - 4);
+                    addRecord(realmName, secretName, debuffType, debuffType, -4, 0, state.trialCount + 1);
+                    saveState();
+                    updateUI();
+                    showResultModal(`${debuffMsg}，本次试炼不消耗次数。`);
+                    return;
+                }
+            } else {
+                state.cultivation = Math.max(0, state.cultivation - 4);
+                addRecord(realmName, secretName, debuffType, debuffType, -4, 0, state.trialCount + 1);
+                saveState();
+                updateUI();
+                showResultModal(`${debuffMsg}，本次试炼不消耗次数。`);
+                return;
+            }
+        }
+
+        // 生成事件
+        let event = await generateEvent(realmName, secretName, diff);
+
+        // 双倍卡
+        if (event.cultChange > 0 || event.stoneChange > 0) {
+            if (state.items.shuangbei > 0) {
+                const useShuangbei = await customConfirm('本次秘境获得了正面收益，是否使用【双倍卡】翻倍？（剩余' + state.items.shuangbei + '个）');
+                if (useShuangbei) {
+                    state.items.shuangbei--;
+                    event.cultChange *= 2;
+                    event.stoneChange *= 2;
+                    event.fullResult += '\n【双倍卡生效，收益翻倍】';
+                    saveState();
+                }
+            }
+        }
+
+        // 护道符
+        if (event.cultChange < 0) {
+            if (state.items.hufu > 0) {
+                const useHufu = await customConfirm('本次秘境受到修为损伤，是否使用【护道符】免疫？（剩余' + state.items.hufu + '个）');
+                if (useHufu) {
+                    state.items.hufu--;
+                    event.cultChange = 0;
+                    event.fullResult += '\n【护道符生效，免疫修为损伤】';
+                    saveState();
+                }
+            }
+        }
+
+        // 结算
+        state.cultivation += event.cultChange;
+        state.stone += event.stoneChange;
+        if (state.cultivation < 0) state.cultivation = 0;
+        state.trialCount++;
+
+        addRecord(realmName, secretName, event.shortResult, event.fullResult, event.cultChange, event.stoneChange, state.trialCount);
+        saveState();
+        updateUI();
+
+        let resultText = `【${secretName}】\n${event.fullResult}\n`;
+        if (event.cultChange !== 0) resultText += `修为：${event.cultChange > 0 ? '+' : ''}${event.cultChange}\n`;
+        if (event.stoneChange !== 0) resultText += `灵石：+${event.stoneChange}\n`;
+
+        // 聚气丹询问
+        if (state.trialCount >= state.maxTrialLimit && state.items.juqi > 0) {
+            const useJuqi = await customConfirm(`今日基础试炼次数已用完，是否使用【聚气丹】增加一次试炼次数？（剩余${state.items.juqi}个）`);
+            if (useJuqi) {
+                state.items.juqi--;
+                state.maxTrialLimit++;
+                saveState();
+                updateUI();
+                showToast('已增加一次试炼次数');
+            }
+        }
+
+        showResultModal(resultText);
+    }
+
+    async function generateEvent(realmName, secretName, diff) {
+        let cultChange = 0;
+        let stoneChange = 0;
+        let shortResult = '';
+        let fullResult = '';
+
+        const rand = Math.random();
+        let specialEvent = false;
+
+        // 专属特殊事件
+        if (realmName === '人界') {
+            if (secretName === '剑骨冢') {
+                if (rand < 0.30) {
+                    const r = Math.random();
+                    let quality = r < 0.5 ? '下品' : r < 0.95 ? '中品' : '上品';
+                    let val = quality === '下品' ? 3 : quality === '中品' ? 5 : 8;
+                    let stoneVal = quality === '下品' ? 3 : quality === '中品' ? 5 : 7;
+                    const take = await customConfirm(`获得一把${quality}灵剑，是否收下？（收下：修为+${val}；兑换：灵石+${stoneVal}）`);
+                    if (take) {
+                        cultChange = val;
+                        shortResult = `收下${quality}灵剑`;
+                        fullResult = `获得一把${quality}灵剑，你将其收下。`;
+                    } else {
+                        stoneChange = stoneVal;
+                        shortResult = `兑换${quality}灵剑`;
+                        fullResult = `获得一把${quality}灵剑，你将其兑换为灵石。`;
+                    }
+                    specialEvent = true;
+                } else if (rand < 0.40) {
+                    cultChange = 3 + Math.floor(Math.random() * 3);
+                    shortResult = '顿悟剑意';
+                    fullResult = '万剑齐鸣，剑气纵横。你顿悟剑意，修为增加。';
+                    if (state.race !== '人族') {
+                        cultChange += 4;
+                        shortResult += '，获残卷';
+                        fullResult += '同时获得一卷剑法残卷，修为额外增加。';
+                    }
+                    specialEvent = true;
+                } else if (rand < 0.60) {
+                    cultChange = 2 + Math.floor(Math.random() * 3);
+                    shortResult = '拾得剑穗';
+                    fullResult = '在枯骨旁拾得剑修遗落的剑穗，蕴含一丝灵力，你有所感悟。';
+                    specialEvent = true;
+                } else if (rand < 0.80) {
+                    stoneChange = 4;
+                    shortResult = '挖出储物袋';
+                    fullResult = '在乱石堆中挖出前人遗落的储物袋，获得灵石。';
+                    if (state.race !== '人族') {
+                        cultChange = 2;
+                        fullResult += '你还额外领悟了一丝异族修行之法。';
+                    }
+                    specialEvent = true;
+                }
+            } else if (secretName === '镜湖之眼') {
+                if (rand < 0.20) {
+                    cultChange = 2 + Math.floor(Math.random() * 3);
+                    shortResult = '顿悟心如明镜';
+                    fullResult = '凝视如镜的湖面，心如明镜台，进入短暂顿悟。';
+                    specialEvent = true;
+                } else if (rand < 0.25) {
+                    const take = await customConfirm('发现一株上品灵植，是否收下？（收下：修为+10；兑换：灵石+8）');
+                    if (take) {
+                        cultChange = 10;
+                        shortResult = '收下上品灵植';
+                        fullResult = '在湖心岛发现一株上品灵植，你将其收下。';
+                    } else {
+                        stoneChange = 8;
+                        shortResult = '兑换上品灵植';
+                        fullResult = '在湖心岛发现一株上品灵植，你将其兑换为灵石。';
+                    }
+                    specialEvent = true;
+                } else if (rand < 0.45) {
+                    cultChange = 2 + Math.floor(Math.random() * 3);
+                    shortResult = '获赠灵珠';
+                    fullResult = '湖面跃出一只可爱的小水灵，向你吐出一颗灵珠。';
+                    specialEvent = true;
+                }
+            } else if (secretName === '青罗谷') {
+                if (rand < 0.30) {
+                    const r = Math.random();
+                    let quality = r < 0.5 ? '下品' : r < 0.95 ? '中品' : '上品';
+                    let val = quality === '下品' ? 3 : quality === '中品' ? 5 : 8;
+                    let stoneVal = quality === '下品' ? 3 : quality === '中品' ? 5 : 7;
+                    const take = await customConfirm(`获得一株${quality}灵草，是否收下？（收下：修为+${val}；兑换：灵石+${stoneVal}）`);
+                    if (take) {
+                        cultChange = val;
+                        shortResult = `收下${quality}灵草`;
+                        fullResult = `获得一株${quality}灵草，你将其收下。`;
+                    } else {
+                        stoneChange = stoneVal;
+                        shortResult = `兑换${quality}灵草`;
+                        fullResult = `获得一株${quality}灵草，你将其兑换为灵石。`;
+                    }
+                    specialEvent = true;
+                } else if (rand < 0.50) {
+                    cultChange = 3 + Math.floor(Math.random() * 3);
+                    shortResult = '灵泉洗髓';
+                    fullResult = '找到一处隐蔽的灵泉，泡澡后洗髓伐骨。';
+                    specialEvent = true;
+                }
+            } else if (secretName === '苍梧森林') {
+                if (rand < 0.20) {
+                    if (state.race === '人族') {
+                        cultChange = -3;
+                        shortResult = '瘴气入体';
+                        fullResult = '森林深处瘴气弥漫，你不慎中毒，经脉受损。';
+                    } else if (state.race === '鬼族' || state.race === '魔族') {
+                        stoneChange = 5;
+                        shortResult = '拾得灵石';
+                        fullResult = '你免疫了森林瘴气，并在森林里捡到了一些灵石。';
+                    } else {
+                        cultChange = 4 + Math.floor(Math.random() * 4);
+                        shortResult = '获得古树灵汁';
+                        fullResult = '妖族血脉让你找到了古树滴落的灵汁，修为大增。';
+                    }
+                    specialEvent = true;
+                } else if (rand < 0.40) {
+                    cultChange = -(3 + Math.floor(Math.random() * 4));
+                    shortResult = '被古藤缠绕';
+                    fullResult = '被古藤缠绕迷失方向，挣脱后略显疲态，修为受损。';
+                    specialEvent = true;
+                }
+            } else if (secretName === '迦南岛') {
+                if (rand < 0.20) {
+                    stoneChange = 3 + Math.floor(Math.random() * 3);
+                    shortResult = '捡到海妖鳞片';
+                    fullResult = '在沙滩上捡到海妖褪下的鳞片，坚不可摧，兑换了灵石。';
+                    if (state.race === '妖族') {
+                        cultChange = 5;
+                        fullResult += '妖族血脉让你从中领悟了一丝力量。';
+                    }
+                    specialEvent = true;
+                } else if (rand < 0.40) {
+                    cultChange = 2 + Math.floor(Math.random() * 4);
+                    shortResult = '沐浴灵气潮汐';
+                    fullResult = '恰逢灵气潮汐爆发，沐浴其中修为小增。';
+                    specialEvent = true;
+                }
+            } else if (secretName === '沙海') {
+                if (rand < 0.20) {
+                    stoneChange = 5 + Math.floor(Math.random() * 6);
+                    shortResult = '探索古城遗迹';
+                    fullResult = '沙暴过后，露出了半截古城遗迹，你从中摸出几件古物，兑换了灵石。';
+                    specialEvent = true;
+                } else if (rand < 0.40) {
+                    if (state.race === '鬼族') {
+                        cultChange = 3;
+                        shortResult = '流沙无伤';
+                        fullResult = '不慎陷入流沙，但鬼族没有实体，没有对你造成任何伤害，你还借机汲取了地气。';
+                    } else {
+                        cultChange = -3;
+                        shortResult = '深陷流沙';
+                        fullResult = '不慎陷入流沙，耗费大量灵力才挣脱。';
+                    }
+                    specialEvent = true;
+                } else if (rand < 0.60) {
+                    cultChange = 4 + Math.floor(Math.random() * 4);
+                    shortResult = '发现隐藏绿洲';
+                    fullResult = '找到一片隐藏的绿洲，恢复了不少元气。';
+                    specialEvent = true;
+                }
+            } else if (secretName === '神魔战场') {
+                if (rand < 0.20) {
+                    cultChange = -4;
+                    shortResult = '煞气入体';
+                    fullResult = '被战场残留的神魔煞气入体，气血翻涌。';
+                    specialEvent = true;
+                } else if (rand < 0.40) {
+                    cultChange = 5 + Math.floor(Math.random() * 4);
+                    shortResult = '获护体神光';
+                    fullResult = '遇到一缕理智尚存的英灵，赐予你一道护体神光。';
+                    specialEvent = true;
+                }
+            } else if (secretName === '无坳山秘境') {
+                if (rand < 0.10) {
+                    cultChange = 10 + Math.floor(Math.random() * 11);
+                    shortResult = '参悟恐怖玉简';
+                    fullResult = '寻得一块散发着恐怖威压的玉简，强行参悟，收获颇丰。';
+                    specialEvent = true;
+                } else if (rand < 0.25) {
+                    cultChange = -10;
+                    shortResult = '误触太古杀阵';
+                    fullResult = '误触太古杀阵，遭受重伤，差点陨落。';
+                    specialEvent = true;
+                } else if (rand < 0.40) {
+                    cultChange = -10;
+                    shortResult = '遭魔头夺舍';
+                    fullResult = '遭遇上古魔头残魂夺舍，拼死抵抗，神魂受创。';
+                    specialEvent = true;
+                } else if (state.race === '魔族' && rand < 0.55) {
+                    cultChange = 15;
+                    shortResult = '吸收魔头残魂';
+                    fullResult = '你以魔族之躯，直接吸收上古魔头的残余魔气，修为暴涨。';
+                    specialEvent = true;
+                } else if (rand < 0.70) {
+                    stoneChange = 10 + Math.floor(Math.random() * 11);
+                    shortResult = '踏入空间裂缝';
+                    fullResult = '踏入一个空间裂缝，里面遍地灵石，满载而归。';
+                    specialEvent = true;
+                }
+            }
+        } else if (realmName === '妖界') {
+            if (secretName === '月宫') {
+                if (rand < 0.20) {
+                    cultChange = 2 + Math.floor(Math.random() * 4);
+                    shortResult = '沐浴太阴月华';
+                    fullResult = '沐浴在太阴月华之下，洗涤体内浊气。';
+                    specialEvent = true;
+                } else if (rand < 0.40) {
+                    stoneChange = 2 + Math.floor(Math.random() * 4);
+                    shortResult = '玉兔赠灵草';
+                    fullResult = '偶遇一只灵性十足的玉兔，赠予你一把灵草，兑换了灵石。';
+                    specialEvent = true;
+                }
+            } else if (secretName === '极北冰原') {
+                if (rand < 0.20) {
+                    cultChange = -(3 + Math.floor(Math.random() * 3));
+                    shortResult = '遭遇冰风暴';
+                    fullResult = '遭遇风暴，被冰碴子划伤。';
+                    specialEvent = true;
+                } else if (rand < 0.40) {
+                    if (state.race === '妖族') {
+                        cultChange = 6;
+                        shortResult = '获冰妖传承';
+                        fullResult = '找到一个被冰封的洞口，破开冰层后发现里面是上古冰妖的住所，作为妖族你获得了传承。';
+                    } else {
+                        stoneChange = 7;
+                        shortResult = '获得宝物';
+                        fullResult = '找到一个被冰封的洞口，破开冰层后找到了一些前人遗留的宝物，兑换了灵石。';
+                    }
+                    specialEvent = true;
+                }
+            } else if (secretName === '鸣沙窟') {
+                if (rand < 0.20) {
+                    stoneChange = 3 + Math.floor(Math.random() * 3);
+                    shortResult = '击退沙妖';
+                    fullResult = '击退了一群低阶沙妖，缴获了它们的收藏。';
+                    specialEvent = true;
+                }
+            } else if (secretName === '古妖战场') {
+                if (rand < 0.20) {
+                    cultChange = 9 + Math.floor(Math.random() * 7);
+                    shortResult = '服下凶兽真血';
+                    fullResult = '找到一滴尚未干涸的太古凶兽真血，服下后肉身暴涨。';
+                    if (state.race === '妖族') {
+                        cultChange += 3;
+                        fullResult += '妖族血脉完美吸收，额外提升！';
+                    }
+                    specialEvent = true;
+                } else if (state.race === '妖族' && rand < 0.40) {
+                    cultChange = 10 + Math.floor(Math.random() * 11);
+                    shortResult = '炼化残破妖丹';
+                    fullResult = '拾得一颗残破的妖丹，炼化后妖力大增。';
+                    specialEvent = true;
+                } else if (rand < 0.55) {
+                    stoneChange = 10 + Math.floor(Math.random() * 21);
+                    shortResult = '捡到上古储物袋';
+                    fullResult = '在战场遗迹中捡到一枚上古妖族的储物袋。';
+                    specialEvent = true;
+                } else if (rand < 0.75) {
+                    cultChange = -6;
+                    shortResult = '妖兽骸骨爆炸';
+                    fullResult = '两具上古妖兽的骸骨发生灵力爆炸，你躲避不及。';
+                    specialEvent = true;
+                }
+            } else if (secretName === '碑林') {
+                if (rand < 0.15) {
+                    if (state.race === '妖族') {
+                        cultChange = 8 + Math.floor(Math.random() * 3);
+                        shortResult = '参悟无上妖法';
+                        fullResult = '你看到石碑上记载的无上妖法，妖族血脉让你直接参悟。';
+                    } else {
+                        stoneChange = 15;
+                        shortResult = '拓印妖法换灵石';
+                        fullResult = '你无法参悟妖法，但将其拓印下来，卖给妖族换取了大量灵石。';
+                    }
+                    specialEvent = true;
+                } else if (rand < 0.30) {
+                    cultChange = -3;
+                    stoneChange = -4;
+                    shortResult = '石碑碎裂';
+                    fullResult = '石碑突然碎裂，爆发的灵气将你震飞，灵石也丢了几颗。';
+                    specialEvent = true;
+                } else if (rand < 0.45) {
+                    stoneChange = 5 + Math.floor(Math.random() * 11);
+                    shortResult = '获得灵光宝石';
+                    fullResult = '得到一枚闪烁着灵光的宝石。';
+                    specialEvent = true;
+                }
+            }
+        } else if (realmName === '鬼界') {
+            if (secretName === '鬼枯林') {
+                if (state.race === '鬼族' && rand < 0.30) {
+                    cultChange = 2 + Math.floor(Math.random() * 4);
+                    shortResult = '魂魄凝实';
+                    fullResult = '被阴风洗刷，魂魄凝实了几分。';
+                    specialEvent = true;
+                } else if (rand < 0.50) {
+                    cultChange = 3 + Math.floor(Math.random() * 3);
+                    shortResult = '吸收无主鬼火';
+                    fullResult = '吸收了一团无主鬼火，神魂微暖。';
+                    specialEvent = true;
+                }
+            } else if (secretName === '忘川河') {
+                if (rand < 0.20) {
+                    cultChange = 2 + Math.floor(Math.random() * 4);
+                    shortResult = '洗涤神魂';
+                    fullResult = '掬起一捧忘川水洗涤神魂。';
+                    specialEvent = true;
+                }
+            } else if (secretName === '枉死城') {
+                if (state.race !== '鬼族' && rand < 0.20) {
+                    cultChange = 4 + Math.floor(Math.random() * 5);
+                    shortResult = '超度冤魂';
+                    fullResult = '超度了一只迷惘的冤魂，获得功德回馈。';
+                    specialEvent = true;
+                } else if (rand < 0.40) {
+                    if (state.race === '鬼族') {
+                        cultChange = 5;
+                        shortResult = '怨气滋养';
+                        fullResult = '受到城中怨气滋养，修为有所精进。';
+                    } else {
+                        cultChange = -(2 + Math.floor(Math.random() * 4));
+                        shortResult = '怨气侵蚀';
+                        fullResult = '被城中强烈的怨气侵蚀。';
+                    }
+                    specialEvent = true;
+                } else if (rand < 0.60) {
+                    if (state.race === '鬼族') {
+                        const useArtifact = await customConfirm('在废弃的城主府中翻出一件阴属性法器，是否为自己所用？（用：修为+5；换：灵石+6）');
+                        if (useArtifact) {
+                            cultChange = 5;
+                            shortResult = '使用阴属性法器';
+                            fullResult = '你将阴属性法器为自己所用，修为提升。';
+                        } else {
+                            stoneChange = 6;
+                            shortResult = '兑换法器';
+                            fullResult = '你将阴属性法器兑换为灵石。';
+                        }
+                    } else {
+                        stoneChange = 6;
+                        shortResult = '兑换法器';
+                        fullResult = '你翻出一件阴属性法器，因种族不同无法使用，将其兑换为灵石。';
+                    }
+                    specialEvent = true;
+                } else if (rand < 0.75) {
+                    cultChange = -2;
+                    shortResult = '被煞鬼追杀';
+                    fullResult = '被煞鬼追杀，受了轻伤。';
+                    specialEvent = true;
+                }
+            }
+        } else if (realmName === '魔界') {
+            if (secretName === '赤狱峡') {
+                if (state.race === '魔族' && rand < 0.20) {
+                    cultChange = 3 + Math.floor(Math.random() * 3);
+                    shortResult = '魔气淬体';
+                    fullResult = '引地火魔气淬炼体魄，肉身力量增强。';
+                    specialEvent = true;
+                } else if (rand < 0.40) {
+                    stoneChange = 3 + Math.floor(Math.random() * 3);
+                    shortResult = '挖出火魔晶';
+                    fullResult = '挖出几块高纯度的火魔晶。';
+                    specialEvent = true;
+                }
+            } else if (secretName === '万幡林') {
+                if (state.race === '魔族' && rand < 0.20) {
+                    cultChange = 2 + Math.floor(Math.random() * 3);
+                    shortResult = '吸收精纯魔气';
+                    fullResult = '吸收幡林中精纯的魔气。';
+                    specialEvent = true;
+                } else if (rand < 0.40) {
+                    cultChange = 3;
+                    shortResult = '感悟魔道阵法';
+                    fullResult = '在阵法边缘感悟魔道阵法之理。';
+                    specialEvent = true;
+                }
+            } else if (secretName === '魔雾关') {
+                if (rand < 0.20) {
+                    cultChange = 4 + Math.floor(Math.random() * 5);
+                    shortResult = '参悟上古魔阵';
+                    fullResult = '在关隘墙壁参悟了一丝上古魔阵的运转轨迹。';
+                    specialEvent = true;
+                } else if (state.race === '魔族' && rand < 0.40) {
+                    cultChange = 5 + Math.floor(Math.random() * 4);
+                    shortResult = '炼化魔兵';
+                    fullResult = '捡到一把断裂的魔兵，炼化其魔气。';
+                    specialEvent = true;
+                } else if (state.race !== '魔族' && rand < 0.55) {
+                    cultChange = -4;
+                    shortResult = '吸入致命魔雾';
+                    fullResult = '吸入致命的魔雾，经脉受损，连连咳血。';
+                    specialEvent = true;
+                }
+            } else if (secretName === '万花秘境') {
+                if (rand < 0.20) {
+                    cultChange = 10 + Math.floor(Math.random() * 10);
+                    shortResult = '领悟万花大阵';
+                    fullResult = '在花海中领悟万花大阵的真谛。';
+                    specialEvent = true;
+                } else if (rand < 0.40) {
+                    cultChange = -5;
+                    shortResult = '吸入致命花粉';
+                    fullResult = '被艳丽的花朵吸引，吸入了致命花粉。';
+                    specialEvent = true;
+                }
+            }
+        }
+
+        if (specialEvent) {
+            return { cultChange, stoneChange, shortResult, fullResult };
+        }
+
+        // 通用事件
+        const isDanger = diff === '中危' || diff === '高危';
+        const isHigh = diff === '高危';
+        const r = Math.random();
+
+        let monsterRate = 0.1;
+        if (diff === '中危') monsterRate = 0.2;
+        if (diff === '高危') monsterRate = 0.4;
+
+        // 通用1：遭遇怪物
+        if (r < monsterRate) {
+            let monsterLevel = 0;
+            const mRand = Math.random();
+            if (diff === '普通') {
+                monsterLevel = Math.floor(Math.random() * 100) + 1;
+            } else if (diff === '中危') {
+                if (mRand < 0.2) monsterLevel = Math.floor(Math.random() * 100) + 1;
+                else if (mRand < 0.8) monsterLevel = Math.floor(Math.random() * 200) + 101;
+                else if (mRand < 0.9) monsterLevel = Math.floor(Math.random() * 100) + 301;
+                else monsterLevel = Math.floor(Math.random() * 100) + 401;
+            } else {
+                if (mRand < 0.1) monsterLevel = Math.floor(Math.random() * 200) + 101;
+                else if (mRand < 0.3) monsterLevel = Math.floor(Math.random() * 100) + 301;
+                else if (mRand < 0.5) monsterLevel = Math.floor(Math.random() * 100) + 401;
+                else if (mRand < 0.8) monsterLevel = Math.floor(Math.random() * 100) + 501;
+                else monsterLevel = Math.floor(Math.random() * 200) + 601;
+            }
+
+            const monsterName = realmName === '妖界' ? '妖兽' : realmName === '鬼界' ? '鬼物' : realmName === '魔界' ? '魔兽' : '灵兽';
+
+            if (state.cultivation > monsterLevel) {
+                cultChange = 5;
+                let stoneReward = 0;
+                if (monsterLevel <= 100) stoneReward = 3;
+                else if (monsterLevel <= 200) stoneReward = 5;
+                else if (monsterLevel <= 300) stoneReward = 8;
+                else stoneReward = 8 + Math.floor((monsterLevel - 300) / 100) * 3;
+                
+                const exchange = await customConfirm(`遭遇${monsterName}（修为${monsterLevel}），你修为高于它，成功收服！修为+5，获得${monsterName}一只。是否兑换灵石（+${stoneReward}）？`);
+                if (exchange) {
+                    stoneChange = stoneReward;
+                    shortResult = `收服并兑换${monsterName}`;
+                    fullResult = `遭遇${monsterName}（修为${monsterLevel}），你成功收服，并将其兑换为灵石。`;
+                } else {
+                    shortResult = `收服${monsterName}`;
+                    fullResult = `遭遇${monsterName}（修为${monsterLevel}），你成功收服，将其留在身边。`;
+                }
+            } else {
+                if (Math.random() < 0.2) {
+                    cultChange = 5;
+                    let stoneReward = monsterLevel <= 100 ? 3 : 5;
+                    stoneChange = stoneReward;
+                    shortResult = `越级收服${monsterName}`;
+                    fullResult = `遭遇强大的${monsterName}（修为${monsterLevel}），你险胜收服，兑换了灵石。`;
+                } else {
+                    cultChange = -3;
+                    shortResult = `不敌${monsterName}`;
+                    fullResult = `遭遇强大的${monsterName}（修为${monsterLevel}），你难以匹敌，负伤败退。`;
+                }
+            }
+            return { cultChange, stoneChange, shortResult, fullResult };
+        }
+
+        // 通用2-7 神秘生物及其他
+        if (diff === '普通') {
+            if (r < 0.30) {
+                stoneChange = 3 + Math.floor(Math.random() * 3);
+                shortResult = '拾得灵石';
+                fullResult = `在秘境中随机捡到了${stoneChange}颗灵石。`;
+            } else if (r < 0.50) {
+                cultChange = 3;
+                shortResult = '遇到机缘';
+                fullResult = '你在秘境里遇到了机缘，领悟了一丝天地灵气。';
+            } else if (r < 0.70) {
+                stoneChange = 3;
+                shortResult = '神秘生物掉袋';
+                fullResult = '你遇到了一只头顶橘子的黄色神秘生物，他顺拐地跑开后掉了一个储物袋，灵石+3。';
+            } else {
+                cultChange = 3;
+                shortResult = '吸收灵气';
+                fullResult = '你静心感悟，吸收秘境中游离的灵气。';
+            }
+        } else if (diff === '中危') {
+            if (r < 0.35) {
+                stoneChange = 5 + Math.floor(Math.random() * 4);
+                shortResult = '拾得灵石';
+                fullResult = `你在秘境中随机捡到了${stoneChange}颗灵石。`;
+            } else if (r < 0.50) {
+                cultChange = 9;
+                shortResult = '遇到机缘';
+                fullResult = '你遇到了不错的机缘，修为小有突破。';
+            } else if (r < 0.60) {
+                cultChange = -3;
+                shortResult = '触发陷阱';
+                fullResult = '你不慎触发秘境中的陷阱，受了点伤。';
+            } else if (r < 0.70) {
+                cultChange = -4;
+                shortResult = '被神秘生物创飞';
+                fullResult = '你遇到了一只头顶橘子的黄色神秘生物，他喊着“噜噜噜”朝你冲了过来，把你创飞了，修为-4。';
+            } else if (r < 0.80) {
+                stoneChange = 6;
+                shortResult = '神秘生物掉袋';
+                fullResult = '你遇到了一只头顶橘子的黄色神秘生物，他顺拐地跑开后掉了一个储物袋，灵石+6。';
+            } else if (r < 0.90) {
+                state.items.juqi++;
+                shortResult = '神秘生物赠丹';
+                fullResult = '你遇到了一只头顶橘子的黄色神秘生物，他说他迷路了，给了你一颗丹药问你能不能给他带路，获得【聚气丹】+1。';
+            } else {
+                cultChange = 5;
+                shortResult = '感悟法则';
+                fullResult = '你在中危秘境中险象环生，感悟到了一丝法则之力。';
+            }
+        } else {
+            if (r < 0.30) {
+                stoneChange = 8 + Math.floor(Math.random() * 6);
+                shortResult = '拾得大量灵石';
+                fullResult = `你在高危秘境中拾得了${stoneChange}颗灵石。`;
+            } else if (r < 0.45) {
+                cultChange = 15;
+                shortResult = '遇到大机缘';
+                fullResult = '你在极度危险中抓住了大机缘，修为暴涨。';
+            } else if (r < 0.55) {
+                cultChange = -3;
+                shortResult = '触发陷阱';
+                fullResult = '你触发了秘境中的致命陷阱。';
+            } else if (r < 0.65) {
+                cultChange = -4;
+                shortResult = '被神秘生物创飞';
+                fullResult = '你遇到了一只头顶橘子的黄色神秘生物，他喊着“噜噜噜”朝你冲了过来，把你创飞了，修为-4。';
+            } else if (r < 0.75) {
+                stoneChange = 9;
+                shortResult = '神秘生物掉袋';
+                fullResult = '你遇到了一只头顶橘子的黄色神秘生物，他顺拐地跑开后掉了一个储物袋，灵石+9。';
+            } else if (r < 0.85) {
+                state.items.huiling++;
+                shortResult = '神秘生物赠丹';
+                fullResult = '你遇到了一只头顶橘子的黄色神秘生物，他说他迷路了，给了你一颗丹药问你能不能给他带路，获得【回灵散】+1。';
+            } else {
+                cultChange = -5;
+                shortResult = '被残留神念所伤';
+                fullResult = '你不小心被秘境中强大的残留神念所伤。';
+            }
+        }
+
+        return { cultChange, stoneChange, shortResult, fullResult };
+    }
+
+    function addRecord(realmName, secretName, shortResult, fullResult, cultChange, stoneChange, count) {
+        let resultColor = '#555';
+        if (cultChange < 0) resultColor = 'red';
+        else if (cultChange > 0) resultColor = 'green';
+        else if (stoneChange > 0) resultColor = 'green';
+
+        state.records.push({
+            name: state.name,
+            realmName: `${realmName}·${secretName}`,
+            shortResult: shortResult,
+            resultColor: resultColor,
+            cultChange: cultChange,
+            stoneChange: stoneChange,
+            count: count > 0 ? count : (state.trialCount || 1),
+            time: getNowTimeStr()
+        });
+
+        if (state.records.length > 100) {
+            state.records = state.records.slice(-100);
+        }
+    }
+
+    function showResultModal(text) {
+        document.getElementById('result-text').innerText = text;
+        document.getElementById('modal-result').style.display = 'flex';
+    }
+
+    function closeResult() {
+        closeModal('modal-result');
+        updateUI();
+    }
+
+    window.onload = function() {
+        loadState();
+    };
+
+</script>
+</body>
+</html>
